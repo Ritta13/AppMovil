@@ -1,0 +1,125 @@
+/* General */
+body, ion-app {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* Ion content */
+ion-content {
+    --background: #fdfdfd;
+    padding: 16px;
+}
+
+/* Headers */
+ion-toolbar {
+    --background: #3880ff;
+    color: white;
+}
+
+ion-title {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 18px;
+}
+
+/* Botones */
+ion-button {
+    --background: #3880ff;
+    --color: white;
+    --border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+ion-button:hover {
+    --background: #3171e0;
+}
+
+/* Inputs */
+ion-item {
+    --inner-padding-end: 0;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+thead {
+    background-color: #3880ff;
+    color: white;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Menú lateral */
+ion-menu {
+    --background: #ffffff;
+    --width: 240px;
+}
+
+ion-menu ion-item {
+    font-weight: 500;
+    font-size: 16px;
+    color: #333;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    --padding-start: 16px;
+}
+
+ion-menu ion-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* Datetime */
+ion-datetime {
+    width: 100%;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+    ion-title {
+        font-size: 16px;
+    }
+
+    ion-button {
+        font-size: 14px;
+    }
+
+    th, td {
+        font-size: 13px;
+    }
+}
+#map {
+  height: 80%;
+ 
+  min-height: 400px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin: 16px auto;
+}

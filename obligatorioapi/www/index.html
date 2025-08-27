@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Make sure you put this AFTER Leaflet's CSS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+
+<body>
+
+    <ion-app>
+        <!---RUTEO-->
+        <ion-router id="ruteo">
+            <ion-route url="/" component="page-home"></ion-route>
+            <ion-route url="/login" component="page-login"></ion-route>
+            <ion-route url="/registro" component="page-registro"></ion-route>
+            <ion-route url="/evaluaciones" component="page-evaluaciones"></ion-route>
+            <ion-route url="/verEvaluaciones" component="page-verEvaluaciones"></ion-route>
+            <ion-route url="/verInforme" component="page-verInfome"></ion-route>
+            <ion-route url="/verMapa" component="page-verMapa"></ion-route>
+
+
+        </ion-router>
+        <ion-nav></ion-nav>
+
+
+
+        <!---MENU-->
+        <ion-menu content-id="main-content" id="menu">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-title>Menu</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding">
+                <ion-item href="/" class="logueado deslogueado">Home</ion-item>
+                <ion-item href="/login" class="deslogueado">Login</ion-item>
+                <ion-item href="/registro" class="deslogueado">Registro</ion-item>
+                <ion-item href="/evaluaciones" class="logueado">Agregar Evaluación</ion-item>
+                <ion-item href="/verEvaluaciones" class="logueado">Ver Evaluaciones</ion-item>
+                <ion-item href="/verInforme" class="logueado">Ver Informe</ion-item>
+                <ion-item href="/verMapa" class="logueado">Ver Mapa</ion-item>
+                <ion-item id="logout" class="logueado">Logout</ion-item>
+
+            </ion-content>
+        </ion-menu>
+        <div class="ion-page" id="main-content">
+
+        </div>
+
+        <!---PANTALLAS-->
+        <page-home class="ion-page" id="pantalla-home">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Home</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding">
+                <ion-img src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg"></ion-img>
+            </ion-content>
+        </page-home>
+
+        <page-login class="ion-page" id="pantalla-login">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>login</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding">
+
+
+                <ion-list>
+                    <ion-item>
+                        <ion-input label="Correo" label-placement="floating" placeholder="Ingrese el correo"
+                            id="usuarioLogin"></ion-input>
+                    </ion-item>
+                    <ion-item>
+                        <ion-input label="Contraseña" label-placement="floating" placeholder="Ingrese la constraseña"
+                            id="passwordLogin"></ion-input>
+                    </ion-item>
+                </ion-list>
+                <ion-button expand="full" id="btnLogin">Login</ion-button>
+
+
+
+
+            </ion-content>
+        </page-login>
+
+        <page-registro class="ion-page" id="pantalla-registro">
+            <ion-header>
+                <ion-toolbar>
+
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>registro</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding">
+                <ion-list>
+                    <ion-item>
+                        <ion-input label="Nombre" label-placement="floating" placeholder="Ingrese el nombre"
+                            id="usuario"></ion-input>
+                    </ion-item>
+                    <ion-item>
+                        <ion-input label="Password" label-placement="floating" placeholder="Ingrese la password"
+                            id="password"></ion-input>
+                    </ion-item>
+                    <ion-item>
+                        <ion-select label="Seleccione Pais" id="idPais">
+                        </ion-select>
+                    </ion-item>
+                </ion-list>
+                <ion-button expand="full" id="btnRegistrar">Registrar</ion-button>
+            </ion-content>
+        </page-registro>
+
+        <page-evaluaciones class="ion-page" id="pantalla-evaluaciones">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Agregar Evaluación</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding">
+                <ion-list>
+                    <ion-item>
+                        <ion-select label="Seleccione un Objetivo" id="selectObjetivos">
+                        </ion-select>
+                    </ion-item>
+                    <ion-item>
+                        <ion-select label="Seleccione una Calificación  " id="selectCalificacion">
+                        </ion-select>
+                    </ion-item>
+                    <ion-item>
+                        <ion-datetime presentation="date" display-format="DD/MM/YYYY" id="fecha"></ion-datetime>
+                    </ion-item>
+
+                </ion-list>
+                <ion-button expand="full" id="btnAgregarEvaluacion">Agregar evaluación</ion-button>
+            </ion-content>
+        </page-evaluaciones>
+
+
+
+        <page-verEvaluaciones class="ion-page" id="pantalla-verEvaluaciones">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Evaluaciones</ion-title>
+                </ion-toolbar>
+                <ion-list>
+                    <ion-item>
+                        <ion-select label="Ver por" id="filtroFecha">
+                            <ion-select-option value="ultimaSemana">Ultima semana</ion-select-option>
+                            <ion-select-option value="ultimoMes">Ultimo mes</ion-select-option>
+                            <ion-select-option value="historico">Todo el Historico</ion-select-option>
+                        </ion-select>
+                    </ion-item>
+            </ion-header>
+
+            <ion-content>
+                <ion-grid>
+                    <ion-row>
+                        <ion-col size="12">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid #ccc;">
+                                        <th>ID Objetivo</th>
+                                        <th>Calificación</th>
+                                        <th>Fecha</th>
+                                        <th>Acciones</th>
+                                </thead>
+                                <tbody id="tablaEvaluaciones">
+
+                                </tbody>
+                            </table>
+                        </ion-col>
+                    </ion-row>
+                </ion-grid>
+            </ion-content>
+        </page-verEvaluaciones>
+
+        <page-verInforme class="ion-page" id="pantalla-verInforme">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Informe</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>Puntaje Global</ion-card-title>
+                </ion-card-header>
+                <ion-card-content id="puntajeGlobal">
+                </ion-card-content>
+            </ion-card>
+
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>Puntaje Diario</ion-card-title>
+                </ion-card-header>
+                <ion-card-content id="puntajeDiario">
+                </ion-card-content>
+            </ion-card>
+
+            <ion-content>
+
+
+        </page-verInforme>
+
+        <page-verMapa class="ion-page" id="pantalla-verMapa">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Mapa</ion-title>
+                </ion-toolbar>
+            </ion-header>
+
+            <ion-content>
+                <div id="map"></div>
+
+
+        </page-verMapa>
+    </ion-app>
+
+
+    <script src="clase.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
